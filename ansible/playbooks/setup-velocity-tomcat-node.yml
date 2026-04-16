@@ -1,0 +1,55 @@
+- name: Setup velocity user + Tomcat
+  hosts: velocity_tomcats
+  become: yes
+  tasks:
+    - name: Ensure user velocity exists
+      user:
+        name: velocity
+        shell: /bin/bash
+        groups: docker,wheel
+        append: yes
+        createhome: yes
+
+    - name: Install Java 11
+      yum:
+        name: java-11-amazon-corretto-devel
+        state: present
+
+    - name: Download Tomcat 9.0.88
+      get_url:
+        url: https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.88/bin/apache-tomcat-9.0.88.tar.gz
+        dest: /opt/apache-tomcat-9.0.88.tar.gz
+        mode: '0755'
+
+    - name: Extract Tomcat
+      unarchive:
+        src: /opt/apache-tomcat-9.0.88.tar.gz
+        dest: /opt/
+        remote_src: yes
+
+    - name: Rename Tomcat dir
+      command: mv /opt/apache-tomcat-9.0.88 /opt/tomcat
+      args:
+        creates: /opt/tomcat
+
+    - name: Create tomcat service user
+      user:
+        name: tomcat
+        system: yes
+        shell: /sbin/nologin
+        home: /opt/tomcat
+
+    - name: Set ownership on tomcat
+      file:
+        path: /opt/tomcat
+        owner: tomcat
+        group: tomcat
+        mode: '0755'
+        state: directory
+        recurse: yes
+
+    - name: Start Tomcat
+      systemd:
+        name: tomcat
+        state: started
+        enabled: yes

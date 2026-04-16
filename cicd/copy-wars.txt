@@ -1,0 +1,3 @@
+cd /var/lib/jenkins/workspace/velocity-java-cicd
+mkdir -p /var/lib/jenkins/docker
+cp target/*.war /var/lib/jenkins/docker/

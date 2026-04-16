@@ -1,0 +1,2 @@
+cd /var/lib/jenkins/workspace/velocity-java-cicd
+mvn clean compile

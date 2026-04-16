@@ -1,0 +1,5 @@
+cd /var/lib/jenkins/docker
+docker build -t hello-dev:latest .
+docker stop hello-dev-container || true
+docker rm hello-dev-container || true
+docker run -d --name hello-dev-container -p 8081:8080 hello-dev:latest

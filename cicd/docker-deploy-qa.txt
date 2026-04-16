@@ -1,0 +1,5 @@
+cd /var/lib/jenkins/docker
+docker build -t hello-qa:latest .
+docker stop hello-qa-container || true
+docker rm hello-qa-container || true
+docker run -d --name hello-qa-container -p 8082:8080 hello-qa:latest

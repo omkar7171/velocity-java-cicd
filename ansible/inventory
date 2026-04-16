@@ -1,0 +1,9 @@
+[velocity_nodes]
+node1 ansible_host=10.0.1.10 ansible_user=velocity
+node2 ansible_host=10.0.1.11 ansible_user=velocity
+
+[velocity_dockers:children]
+velocity_nodes
+
+[velocity_tomcats:children]
+velocity_nodes

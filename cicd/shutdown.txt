@@ -1,0 +1,2 @@
+echo "Shutdown stage: stopping Docker containers..."
+docker stop hello-dev-container hello-qa-container || true
